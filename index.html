@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="BemEstar, hub de saúde: diário de sono e humor, treinos no Alive, biomecânica no Traço e o agente BMX no mesmo lugar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BemEstar · Hub de saúde">
+  <meta property="og:description" content="Sono, treino, corpo e o seu agente de saúde no mesmo lugar.">
+  <meta property="og:image" content="assets/img/secoes/painel.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/logo-marca.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-marca.png">
+  <title>BemEstar · Hub de saúde</title>
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/secoes/painel.webp" as="image" fetchpriority="high">
+  <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+  <link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
+  <link rel="stylesheet" href="assets/saude.css?v=20261126">
+  <script defer src="assets/aplicativos.js?v=20261126"></script>
+  <script defer src="assets/registros.js?v=20261126"></script>
+  <script defer src="assets/cards.js?v=20261126"></script>
+  <script defer src="assets/diario.js?v=20261126"></script>
+  <script defer src="assets/plano.js?v=20261126"></script>
+  <script defer src="assets/painel.js?v=20261126"></script>
+  <script defer src="assets/cardswap.js?v=20261126"></script>
+  <script defer src="assets/titulos.js?v=20261126"></script>
+  <script defer src="assets/glifos.js?v=20261126"></script>
+  <script type="module" src="assets/holograma.js?v=20261126"></script>
+</head>
+<body>
+  <div id="shell">
+    <header class="pano" id="pano">
+      <canvas class="pano-glyphs" aria-hidden="true"></canvas>
+      <canvas class="pano-holo" aria-hidden="true"></canvas>
+      <div class="pano-bar">
+        <a href="#" class="brand" aria-label="BemEstar, início"><img src="assets/img/logo-marca.png" alt="" width="160" height="129"><span>Bem<b>Estar</b></span></a>
+        <p class="mast-date" id="mast-date"></p>
+      </div>
+      <div class="pano-body">
+        <img class="pano-arte" src="assets/img/secoes/painel.webp" alt="" width="800" height="800" fetchpriority="high">
+        <h1 class="pano-logo"><img src="assets/img/secoes/assinatura.webp" alt="BemEstar, hub de saúde" width="720" height="170" decoding="async"></h1>
+        <p class="pano-lead">Sono, treino, corpo e o seu agente de saúde no mesmo lugar.</p>
+        <div class="pano-actions"><button class="primary glow" data-action="check">Fazer check-in</button><button class="ghost" data-scroll="vtitle">Ver os apps ↓</button></div>
+      </div>
+    </header>
+    <section class="vwrap" aria-labelledby="vtitle">
+      <h2 class="headline vtitle" id="vtitle"><span class="hl-line" style="--o:-0.5">Cuide <i class="hl-pill" data-icon="bemestar"></i> com</span><span class="hl-line" style="--o:0.6">a <em>BemEstar</em></span></h2>
+      <div class="vrow" id="vrow"></div>
+    </section>
+    <section class="family" id="family" aria-labelledby="family-title">
+      <p class="headline" id="family-title"><span class="hl-line" style="--o:-0.4">Família <i class="hl-pill" data-icon="paragrafo"></i></span><span class="hl-line" style="--o:0.5"><em>BemEstar</em></span></p>
+      <nav class="lineup" id="lineup" aria-label="Aplicativos"></nav>
+      <div class="caption-row" aria-hidden="true">
+        <span class="mini-brand">Bem<br>Estar.</span>
+        <span class="caption-mid">Explore seu ritmo</span>
+        <span class="caption-note">Sono, treino e corpo no mesmo lugar.<br>Toque em um app para começar.</span>
+      </div>
+    </section>
+    <section class="about" aria-labelledby="about-title">
+      <h2 class="headline about-title" id="about-title"><span class="hl-line" style="--o:-0.6">O que <i class="hl-pill" data-icon="alive"></i> cada</span><span class="hl-line" style="--o:0.5">app <em>faz</em></span></h2>
+      <div class="apps-fold">
+        <article class="app-row app-diario" aria-labelledby="app-diario">
+          <img class="app-art" src="assets/img/secoes/diario.webp" alt="Caderno do Diário com o mascote pato" loading="lazy" width="800" height="800">
+          <div class="app-copy">
+            <h3 id="app-diario">Diário</h3>
+            <p>Como você dormiu e como se sentiu, registrado em menos de um minuto. A semana vira um histórico que você abre dia por dia.</p>
+            <figure class="log" aria-label="Exemplo de registro do Diário">
+              <dl>
+                <div><dt>Sono</dt><dd>7 h 40</dd></div>
+                <div><dt>Energia</dt><dd>Boa</dd></div>
+                <div><dt>Humor</dt><dd>Muito bom</dd></div>
+              </dl>
+              <figcaption>“Acordei cedo e caminhei antes do trabalho.”</figcaption>
+            </figure>
+            <a class="app-link" href="#diario">Abrir o Diário <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="app-row app-alive" aria-labelledby="app-alive">
+          <div class="app-copy">
+            <h3 id="app-alive">Alive</h3>
+            <p>Planeje corrida, caminhada, força ou mobilidade e registre o que você realmente fez, com esforço de 1 a 10. Plano e realização ficam lado a lado.</p>
+            <figure class="week" aria-label="Exemplo de semana no Alive: 4 de 5 sessões feitas">
+              <ol>
+                <li style="--plan:30;--done:30"><span>S</span></li>
+                <li style="--plan:0;--done:0"><span>T</span></li>
+                <li style="--plan:45;--done:40"><span>Q</span></li>
+                <li style="--plan:30;--done:0"><span>Q</span></li>
+                <li style="--plan:0;--done:0"><span>S</span></li>
+                <li style="--plan:60;--done:65"><span>S</span></li>
+                <li style="--plan:20;--done:20"><span>D</span></li>
+              </ol>
+              <figcaption><i class="k-plan"></i>Planejado <i class="k-done"></i>Feito <b>4 de 5 sessões</b></figcaption>
+            </figure>
+            <a class="app-link" href="#alive">Abrir o Alive <span aria-hidden="true">→</span></a>
+          </div>
+          <img class="app-art" src="assets/img/secoes/alive.webp" alt="Tênis de corrida com o pulso do Alive" loading="lazy" width="800" height="800">
+        </article>
+        <div class="app-pair">
+          <article class="app-row app-bmx" aria-labelledby="app-bmx">
+            <div class="app-copy">
+              <h3 id="app-bmx">BMX</h3>
+              <p>Um agente de saúde que conversa sobre o seu caso, mostra a região no atlas 3D do corpo e organiza remédios e retornos.</p>
+              <div class="chat" aria-label="Exemplo de conversa com o BMX">
+                <p class="me">Essa dor no joelho tem a ver com a corrida de ontem?</p>
+                <p class="bot">Pode ter. Vou mostrar o tendão patelar no atlas e deixar a pergunta anotada para o seu retorno.</p>
+              </div>
+              <a class="app-link" href="#bmx/app">Conversar com o BMX <span aria-hidden="true">→</span></a>
+            </div>
+            <img class="app-art" src="assets/img/secoes/bmx.webp" alt="Painel de raio X do BMX com balão de conversa" loading="lazy" width="800" height="800">
+          </article>
+          <article class="app-row app-traco" aria-labelledby="app-traco">
+            <img class="app-art" src="assets/img/secoes/traco.webp" alt="Boneco 3D do Traço em posição de avanço" loading="lazy" width="800" height="800">
+            <div class="app-copy">
+              <h3 id="app-traco">Traço</h3>
+              <p>Veja o movimento em 3D e entenda a técnica antes de colocar carga.</p>
+              <ul class="moves" aria-label="Exemplos do catálogo">
+                <li>Agachamento livre<span>Pernas</span></li>
+                <li>Remada curvada<span>Costas</span></li>
+                <li>Prancha<span>Core</span></li>
+              </ul>
+              <a class="app-link" href="#biomecanica/app">Abrir o Traço <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="pipe" id="pipe" aria-labelledby="pipe-title">
+      <h2 class="headline pipe-title" id="pipe-title"><span class="hl-line" style="--o:-0.7">Saúde não é</span><span class="hl-line" style="--o:0.2">um <i class="hl-pill" data-icon="bmx"></i> <em>número</em></span><span class="hl-line" style="--o:1"><em>solto</em></span></h2>
+      <div class="card-swap" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Apps do BemEstar. Use as setas para trocar o card e Enter para abrir."></div>
+      <p class="pipe-note">O BemEstar ajuda a acompanhar hábitos e não substitui consulta com profissional de saúde.</p>
+    </section>
+    <main>
+      <div id="main-screen"></div>
+      <section class="experimento" id="experimento" aria-labelledby="experimento-titulo">
+        <header>
+          <h2 id="experimento-titulo">Um experimento com IA multimodal</h2>
+          <p>O BemEstar faz parte de uma série de protótipos. Exploramos como combinar texto, imagem e voz em um app e como conduzir cada operação, do pedido à revisão do resultado.</p>
+        </header>
+        <ul class="experimento-topicos">
+          <li>
+            <img src="assets/img/experimento/prompts.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <h3>Engenharia de prompts</h3>
+            <p>Instruções e contexto para cada tarefa.</p>
+          </li>
+          <li>
+            <img src="assets/img/experimento/harness.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <h3>Harness</h3>
+            <p>Ferramentas e verificações que guiam a execução.</p>
+          </li>
+          <li>
+            <img src="assets/img/experimento/dados.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <h3>Base de dados</h3>
+            <p>Registros e referências para consulta.</p>
+          </li>
+          <li>
+            <img src="assets/img/experimento/interface.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
+            <h3>Interface</h3>
+            <p>Onde a pessoa faz o pedido e acompanha a resposta.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="faq" id="faq" aria-labelledby="faq-titulo">
+        <h2 id="faq-titulo">Perguntas frequentes</h2>
+        <div class="faq-lista">
+          <details name="perguntas" open>
+            <summary>Como faço meu primeiro check-in?<span aria-hidden="true"></span></summary>
+            <p>Na tela inicial, toque em <strong>Fazer check-in</strong>. Registre como dormiu e como está se sentindo. Depois de salvar, você pode voltar ao Diário para rever o dia.</p>
+          </details>
+          <details name="perguntas">
+            <summary>Posso corrigir um registro do Diário?<span aria-hidden="true"></span></summary>
+            <p>Sim. Abra o <a href="#diario">Diário</a>, escolha o dia no histórico e edite o check-in. As alterações ficam salvas na data selecionada.</p>
+          </details>
+          <details name="perguntas">
+            <summary>Como comparo o treino planejado com o realizado?<span aria-hidden="true"></span></summary>
+            <p>No <a href="#alive">Alive</a>, planeje a atividade do dia. Depois do treino, registre o que fez para comparar a sessão com o plano.</p>
+          </details>
+          <details name="perguntas">
+            <summary>Onde ficam salvos meus registros?<span aria-hidden="true"></span></summary>
+            <p>O Diário e o Alive salvam os registros no navegador deste aparelho. Para consultar o histórico, volte pelo mesmo navegador. Limpar os dados do site apaga esses registros.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="rodape" id="rodape">
+      <a class="rodape-marca" href="#pano" aria-label="BemEstar, início">
+        <img src="assets/img/logo-marca.png" alt="" width="160" height="129" loading="lazy">
+        <img src="assets/img/secoes/assinatura.webp" alt="" width="720" height="170" loading="lazy">
+      </a>
+      <nav aria-labelledby="rodape-apps">
+        <h2 id="rodape-apps">Aplicativos</h2>
+        <a href="#diario">Diário</a><a href="#alive">Alive</a>
+        <a href="#bmx/app">BMX</a><a href="#biomecanica/app">Traço</a>
+      </nav>
+      <nav aria-labelledby="rodape-projeto">
+        <h2 id="rodape-projeto">Projeto</h2>
+        <a href="#family">Família BemEstar</a>
+        <a href="#experimento">Experimento com IA</a>
+        <a href="#faq">Perguntas frequentes</a>
+      </nav>
+      <a class="rodape-topo" href="#pano">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </footer>
+    <nav class="dock" id="dock" aria-label="Atalhos dos aplicativos"></nav>
+  </div>
+  <section id="app-view" hidden aria-label="Aplicativo aberto">
+    <header class="app-bar"><a href="#" id="app-back">← Voltar</a><strong id="app-title"></strong><span></span></header>
+    <div id="app-content"></div>
+  </section>
+  <dialog id="editor" aria-labelledby="editor-title"><div class="dialog-head"><h2 id="editor-title"></h2><button id="close-editor" class="circle" aria-label="Fechar">×</button></div><div id="editor-body"></div></dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>

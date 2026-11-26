@@ -1,0 +1,10 @@
+# Fontes de trabalho pesadas que a página não carrega
+tools/recortes/
+assets/img/secoes/*.png
+assets/img/experimento/*.png
+assets/img/icones-inclinados/
+assets/img/cards-apps/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
