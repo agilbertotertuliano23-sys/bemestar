@@ -615,3 +615,8 @@ textarea{resize:vertical}
 @media(prefers-reduced-motion:reduce){.cf-card,.cf-media video{transition:none}}
 .cf-card.is-far{opacity:0;pointer-events:none}
 .app-offline .app-go{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:0 22px;border:0;border-radius:999px;background:oklch(.86 .19 140);color:oklch(.2 .05 145);font-weight:650}
+.app-bar > span{justify-self:end}
+.app-bar .app-ref{justify-self:end;margin:0 -12px 0 0;display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.app-bar .app-ref small{font-weight:400;color:var(--soft)}
+.app-offline .app-url{margin:-4px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:560px){.app-bar .app-ref small{display:none}}
