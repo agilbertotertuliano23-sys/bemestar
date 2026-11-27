@@ -614,3 +614,4 @@ textarea{resize:vertical}
 @media(max-width:640px){.cflow{--w:min(62vw,250px)}.cf-nav{top:auto;bottom:-6px;translate:0}.cf-prev{left:calc(50% - 56px)}.cf-next{right:calc(50% - 56px)}}
 @media(prefers-reduced-motion:reduce){.cf-card,.cf-media video{transition:none}}
 .cf-card.is-far{opacity:0;pointer-events:none}
+.app-offline .app-go{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:0 22px;border:0;border-radius:999px;background:oklch(.86 .19 140);color:oklch(.2 .05 145);font-weight:650}
