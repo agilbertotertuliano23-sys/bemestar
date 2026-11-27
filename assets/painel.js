@@ -65,7 +65,7 @@ function render() {
   $('#shell').hidden=embedded;
   if(!embedded) {
     const m=mateById(route);
-    $('#mast-date').textContent=longDate(todayKey());
+    const md=$('#mast-date'); if(md) md.textContent=longDate(todayKey());
     $('#lineup').innerHTML=mates.filter(x=>x.id!=='home').map(x=>mateLink(x,x.id===route,true)).join('');
     $('#dock').innerHTML=mates.map(x=>mateLink(x,x.id===route)).join('');
     $('#main-screen').innerHTML=route==='diario'?diaryScreen():route==='alive'?planScreen():m.app?'':homeScreen();

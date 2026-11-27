@@ -55,7 +55,7 @@
   paint();
 
   /* Blocos que sobem e crescem ao entrar na tela (cards em sequência). */
-  const groups = [['.vtile', 1], ['.lineup', 0], ['.app-row', 0], ['.card-swap', 0], ['.pipe-note', 0]];
+  const groups = [['.cflow', 0], ['.lineup', 0], ['.app-row', 0], ['.card-swap', 0], ['.pipe-note', 0]];
   const io = new IntersectionObserver(list => list.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-in');

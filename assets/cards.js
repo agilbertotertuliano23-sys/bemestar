@@ -1,4 +1,4 @@
-/* Ícones finos usados nos cards (fileira de vídeos e baralho do painel). */
+/* Ícones finos usados nos cards do carrossel. */
 const deckIcons={
   pulse:'<path d="M2 12h5l3-7 4 14 3-7h5"/>', bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   heart:'<path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.5 8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/>',
@@ -10,32 +10,94 @@ const deckIcons={
 };
 const deckIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+deckIcons[k]+'</svg>';
 
-/* "Cuide com a BemEstar": grade 2x2 de vídeos; na linha só o ícone, título e legenda juntos abaixo. */
+/* Logo abaixo do hero: carrossel de cards altos (o do centro maior, com brilho),
+   setas nas laterais, troca sozinho; ícone + categoria no topo e título grande. */
 const videoCards=[
-  {id:'celular', icon:'tap', title:'Acesso rápido', text:'Faça o check-in do dia em um toque e acompanhe sono, energia e humor.', action:'check'},
-  {id:'dados', icon:'shield', title:'Dados protegidos', text:'Seu diário fica salvo neste aparelho. Nada sai sem você pedir.', href:'#diario'},
-  {id:'hub', icon:'heart', title:'Hub de saúde', text:'O BMX liga o atlas 3D, os remédios e o seu caso numa conversa só.', href:'#bmx/app'},
-  {id:'comunidade', icon:'people', title:'Para toda a família', text:'Treinos e ritmo de quem você cuida, no Alive e no Traço.', href:'#alive'}
+  {id:'celular', icon:'tap', tag:'Check-in', title:'Seu dia em<br>um toque', action:'check'},
+  {id:'dados', icon:'shield', tag:'Privacidade', title:'Dados que<br>ficam com você', href:'#diario'},
+  {id:'hub', icon:'heart', tag:'Agente', title:'Seu caso<br>num só lugar', href:'#bmx/app'},
+  {id:'comunidade', icon:'people', tag:'Família', title:'Cuide de<br>quem você ama', href:'#alive'}
 ];
 const VideoRow=(()=>{
   let built=false;
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cardHTML(c) {
-    const inner=`<span class="vmedia"><video muted loop playsinline preload="none" poster="assets/video/card-${c.id}.jpg"><source src="assets/video/card-${c.id}.mp4" type="video/mp4"></video></span>
-      <span class="vline">${deckIcon(c.icon)}</span>
-      <span class="vcopy"><strong>${c.title}</strong><span class="vtext">${c.text}</span></span>`;
-    return c.href?`<a class="vtile vc-${c.id}" href="${c.href}">${inner}</a>`:`<button class="vtile vc-${c.id}" data-action="${c.action}">${inner}</button>`;
+  function cardHTML(c,i) {
+    const media=c.image
+      ?`<img class="cf-img" src="${c.image}" alt="" loading="lazy" decoding="async">`
+      :`<video muted loop playsinline preload="none" poster="assets/video/card-${c.id}.jpg"><source src="assets/video/card-${c.id}.mp4" type="video/mp4"></video>`;
+    return `<button type="button" class="cf-card vc-${c.id}" data-i="${i}" aria-label="${c.tag}: ${c.title.replace('<br>',' ')}">
+      <span class="cf-media">${media}</span>
+      <span class="cf-head">${deckIcon(c.icon)}<small>${c.tag}</small></span>
+      <strong class="cf-title">${c.title}</strong>
+    </button>`;
   }
   function build() {
-    const row=$('#vrow');
-    if(!row) return false;
-    row.innerHTML=videoCards.map(cardHTML).join('');
-    const watch=new IntersectionObserver(list=>list.forEach(e=>{
-      const v=e.target.querySelector('video');
-      if(e.isIntersecting && !reduce()) { v.preload='auto'; v.play().catch(()=>{}); } else v.pause();
-    }),{threshold:.5});
-    row.querySelectorAll('.vtile').forEach(c=>watch.observe(c));
+    const root=$('#vrow');
+    if(!root) return false;
+    const n=videoCards.length;
+    root.innerHTML=`<button type="button" class="cf-nav cf-prev" aria-label="Card anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="cf-track">${videoCards.map(cardHTML).join('')}</div>
+      <button type="button" class="cf-nav cf-next" aria-label="Próximo card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`;
+    const cards=[...root.querySelectorAll('.cf-card')];
+    let active=1, timer=0, hold=false, visible=false;
+
+    function place() {
+      cards.forEach((card,i)=>{
+        let d=i-active;
+        if(d>n/2) d-=n; if(d<-n/2) d+=n;           // carrossel circular
+        card.style.setProperty('--d',d);
+        card.style.setProperty('--ad',Math.abs(d));
+        card.classList.toggle('is-on',d===0);
+        card.classList.toggle('is-far',n%2===0 && Math.abs(d)===n/2);
+        card.setAttribute('aria-current',d===0?'true':'false');
+        card.tabIndex=d===0?0:-1;
+        const v=card.querySelector('video');
+        if(!v) return;
+        if(d===0 && visible && !reduce()) { v.preload='auto'; v.play().catch(()=>{}); }
+        else v.pause();
+      });
+    }
+    const go=k=>{ active=(k+n)%n; place(); schedule(); };
+    function schedule() {
+      clearTimeout(timer);
+      if(!hold && visible && !reduce() && !document.hidden) timer=setTimeout(()=>go(active+1),5200);
+    }
+    root.querySelector('.cf-prev').addEventListener('click',()=>go(active-1));
+    root.querySelector('.cf-next').addEventListener('click',()=>go(active+1));
+    root.querySelector('.cf-track').addEventListener('click',e=>{
+      if(swiped){ swiped=false; return; }
+      const card=e.target.closest('.cf-card'); if(!card) return;
+      const i=+card.dataset.i;
+      if(i!==active) return go(i);
+      const c=videoCards[i];
+      if(c.action==='check') document.querySelector('.pano-cta')?.click();
+      else location.hash=c.href.slice(1);
+    });
+    root.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft'){e.preventDefault();go(active-1);}
+      if(e.key==='ArrowRight'){e.preventDefault();go(active+1);}
+    });
+    let sx=null, swiped=false;
+    root.addEventListener('pointerdown',e=>{sx=e.clientX;},{passive:true});
+    root.addEventListener('pointerup',e=>{
+      if(sx===null) return;
+      const dx=e.clientX-sx; sx=null;
+      if(Math.abs(dx)>48){ swiped=true; go(active+(dx<0?1:-1)); }
+    });
+    for(const ev of ['pointerenter','focusin']) root.addEventListener(ev,()=>{hold=true;schedule();});
+    for(const ev of ['pointerleave','focusout']) root.addEventListener(ev,()=>{hold=false;schedule();});
+    new IntersectionObserver(([en])=>{visible=en.isIntersecting;place();schedule();},{threshold:.3}).observe(root);
+    document.addEventListener('visibilitychange',schedule);
+    place();
     return true;
   }
   return {update(){ if(!built) built=build(); }};
 })();
+
+/* Campo "Pergunte ao BMX" do hero: guarda a pergunta e abre o BMX. */
+document.getElementById('pano-ask')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=e.target.elements.q.value.trim();
+  try{ if(q) sessionStorage.setItem('bmx-pergunta',q); }catch{}
+  location.hash='bmx/app';
+});

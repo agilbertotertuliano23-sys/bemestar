@@ -15,40 +15,48 @@
   <link rel="apple-touch-icon" href="assets/img/logo-marca.png">
   <title>BemEstar · Hub de saúde</title>
   <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/secoes/painel.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/img/secoes/hero-icone.webp" as="image" fetchpriority="high">
   <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
   <link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
-  <link rel="stylesheet" href="assets/saude.css?v=20261126">
-  <script defer src="assets/aplicativos.js?v=20261126"></script>
-  <script defer src="assets/registros.js?v=20261126"></script>
-  <script defer src="assets/cards.js?v=20261126"></script>
-  <script defer src="assets/diario.js?v=20261126"></script>
-  <script defer src="assets/plano.js?v=20261126"></script>
-  <script defer src="assets/painel.js?v=20261126"></script>
-  <script defer src="assets/cardswap.js?v=20261126"></script>
-  <script defer src="assets/titulos.js?v=20261126"></script>
-  <script defer src="assets/glifos.js?v=20261126"></script>
-  <script type="module" src="assets/holograma.js?v=20261126"></script>
+  <link rel="stylesheet" href="assets/saude.css?v=20261127">
+  <script defer src="assets/aplicativos.js?v=20261127"></script>
+  <script defer src="assets/registros.js?v=20261127"></script>
+  <script defer src="assets/cards.js?v=20261127"></script>
+  <script defer src="assets/diario.js?v=20261127"></script>
+  <script defer src="assets/plano.js?v=20261127"></script>
+  <script defer src="assets/painel.js?v=20261127"></script>
+  <script defer src="assets/cardswap.js?v=20261127"></script>
+  <script defer src="assets/titulos.js?v=20261127"></script>
+  <script defer src="assets/glifos.js?v=20261127"></script>
+  <script type="module" src="assets/holograma.js?v=20261127"></script>
 </head>
 <body>
   <div id="shell">
     <header class="pano" id="pano">
       <canvas class="pano-glyphs" aria-hidden="true"></canvas>
       <canvas class="pano-holo" aria-hidden="true"></canvas>
-      <div class="pano-bar">
+      <div class="pano-beams" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="pano-bar" aria-label="Principal">
         <a href="#" class="brand" aria-label="BemEstar, início"><img src="assets/img/logo-marca.png" alt="" width="160" height="129"><span>Bem<b>Estar</b></span></a>
-        <p class="mast-date" id="mast-date"></p>
-      </div>
+        <div class="pano-links"><a href="#" aria-current="page">Início</a><a href="#family">Apps</a><a href="#experimento">Experimento</a><a href="#faq">Perguntas</a></div>
+        <button class="pano-cta" data-action="check">Fazer check-in</button>
+        <span id="mast-date" hidden></span>
+      </nav>
       <div class="pano-body">
-        <img class="pano-arte" src="assets/img/secoes/painel.webp" alt="" width="800" height="800" fetchpriority="high">
-        <h1 class="pano-logo"><img src="assets/img/secoes/assinatura.webp" alt="BemEstar, hub de saúde" width="720" height="170" decoding="async"></h1>
-        <p class="pano-lead">Sono, treino, corpo e o seu agente de saúde no mesmo lugar.</p>
-        <div class="pano-actions"><button class="primary glow" data-action="check">Fazer check-in</button><button class="ghost" data-scroll="vtitle">Ver os apps ↓</button></div>
+        <img class="pano-obj" src="assets/img/secoes/hero-icone.webp" alt="" width="640" height="640" fetchpriority="high" decoding="async">
+        <h1 class="pano-title">Pequeno hábito, <span>saúde inteira.</span></h1>
+        <p class="pano-lead">Sono, treino, corpo e o seu agente de saúde<br>no mesmo lugar.</p>
+        <form class="pano-ask" id="pano-ask" role="search">
+          <svg class="pano-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z"/></svg>
+          <label class="sr-only" for="pano-q">Pergunte ao BMX</label>
+          <input id="pano-q" name="q" type="text" placeholder="Pergunte ao BMX sobre a sua saúde…" autocomplete="off" enterkeyhint="send">
+          <button type="submit" aria-label="Enviar pergunta ao BMX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </form>
       </div>
     </header>
     <section class="vwrap" aria-labelledby="vtitle">
-      <h2 class="headline vtitle" id="vtitle"><span class="hl-line" style="--o:-0.5">Cuide <i class="hl-pill" data-icon="bemestar"></i> com</span><span class="hl-line" style="--o:0.6">a <em>BemEstar</em></span></h2>
-      <div class="vrow" id="vrow"></div>
+      <h2 class="sr-only" id="vtitle">Cuide com a BemEstar</h2>
+      <div class="cflow" id="vrow" role="region" aria-roledescription="carrossel" aria-label="Recursos do BemEstar. Use as setas para trocar."></div>
     </section>
     <section class="family" id="family" aria-labelledby="family-title">
       <p class="headline" id="family-title"><span class="hl-line" style="--o:-0.4">Família <i class="hl-pill" data-icon="paragrafo"></i></span><span class="hl-line" style="--o:0.5"><em>BemEstar</em></span></p>
